@@ -129,5 +129,7 @@ Order By clause is simply translated to a sort array, such as:
 Limit is convert to the from and size.
 ##GroupBy clause
 If the query contains Group By clause, then the query will be treated as an aggregation query.
+
 First we get the aggregation fields from the fields after group by, and build the outer bucket terms. The aggregation queries will be nested in the same order as the appearance order of these fields.
+
 Second we will extract the aggregation functions from the select clause to build the inner aggregation result set.
