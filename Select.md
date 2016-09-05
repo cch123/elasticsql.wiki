@@ -72,6 +72,8 @@ What we need to do is just to recursively travese the AST tree, and generated th
     }
 }
 ```
+We treat the **ComparisonExpr** as the leaf node, the recursion end and return.
+
 But the DSL is nested too deep. We could say that if the parent and the child are both **and expression**, we can just merge this two together to make the DSL more flat, like this:
 ```
 {
@@ -108,5 +110,18 @@ But the DSL is nested too deep. We could say that if the parent and the child ar
 }
 ```
 ##OrderBy clause
+Order By clause is simply translated to a sort array, such as:
+```
+"sort": [
+    {
+        "id": "asc"
+    },
+    {
+        "process_id": "desc"
+    }
+]
+```
 ##Limit clause
+Limit is convert to the from and size.
 ##GroupBy clause
+If the query contains Group By clause, then the query will be treated as an aggregation query.
