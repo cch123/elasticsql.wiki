@@ -109,6 +109,8 @@ But the DSL is nested too deep. We could say that if the parent and the child ar
     }
 }
 ```
+###Leaf Nodes translations
+
 ##OrderBy clause
 Order By clause is simply translated to a sort array, such as:
 ```
