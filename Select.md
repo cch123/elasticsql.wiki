@@ -152,3 +152,59 @@ First we get the aggregation fields from the fields after group by, and build th
 Second we will extract the aggregation functions from the select clause to build the inner aggregation result set.
 
 Please notice that, we will only extract the aggregations functions from your select statement. If \* or field name appear in the sql select statement, we will ignore that.
+
+Here is an example : 
+```sql
+select count(*), sum(point), avg(height) from worksheet
+group by channel, area
+```
+The generated dsl is:
+```json
+{
+    "query": {
+        "bool": {
+            "must": [
+                {
+                    "match_all": {}
+                }
+            ]
+        }
+    },
+    "from": 0,
+    "size": 0,
+    "aggregations": {
+        "channel": {
+            "aggregations": {
+                "area": {
+                    "aggregations": {
+                        "AVG(height)": {
+                            "avg": {
+                                "field": "height"
+                            }
+                        },
+                        "COUNT(*)": {
+                            "value_count": {
+                                "field": "_index"
+                            }
+                        },
+                        "SUM(point)": {
+                            "sum": {
+                                "field": "point"
+                            }
+                        }
+                    },
+                    "terms": {
+                        "field": "area",
+                        "size": 0
+                    }
+                }
+            },
+            "terms": {
+                "field": "channel",
+                "size": 200
+            }
+        }
+    }
+}
+```
+The type is `worksheet`.
