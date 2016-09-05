@@ -1,3 +1,3 @@
 **Elasticsql** is a tool to convert sql to elasticsearch DSL.
 
-A lot of users use elasticsearch to store their structured data, and just want to query it with normal sql. But the the reality is cruel. Elasticsearch only provides DSL query style, and the DSL is easy to learn but hard to write.
+A lot of users use elasticsearch to store their structured data, to solve the real-time bigdata query problem(eg. 10 million orders per day, and realtime query by create-time or city or some other fieds). But the the reality is cruel. Elasticsearch only provides http restful api and DSL query style, and the DSL is easy to learn but hard to write.
