@@ -1,5 +1,5 @@
 # Select
-**Elasticsql** use a [sqlparser](https://github.com/xwb1989/sqlparser) to parse the raw sql input by user. After the parse procedure, sql statement will be converted to an golang struct, and the where clauses will become AST tree.
+**Elasticsql** use a [sqlparser](https://github.com/xwb1989/sqlparser) to parse raw sql input by user. After the parse procedure, sql statement will be converted to an golang struct, and the where clauses will become AST tree.
 ```go
 type Select struct {
 	Comments    Comments
@@ -14,6 +14,11 @@ type Select struct {
 	Lock        string
 }
 ```
-What we need to take into care are SelectExprs, From, Where, GroupBy, OrderBy, Limit. The select clause will include the aggregation functions which will be used to build our aggregation DSL. The **From** will tell us which type user wants to query. The **Where** will help us build the query DSL. The **OrderBy** will be the sort DSL, and **Limit** will be the From and Size DSL.
+What we need to take into care are SelectExprs, From, Where, GroupBy, OrderBy, Limit. The **Select** clause will include the aggregation functions which will be used to build our aggregation DSL. The **From** will tell us which type user wants to query. The **Where** will help us build the query DSL. The **OrderBy** will be the sort DSL, and **Limit** will be the From and Size DSL. Finally, **GroupBy** clause will be used to form the terms when building aggregations.
 
+##Select clause
+##From clause
 ##Where clause
+##OrderBy clause
+##Limit clause
+##GroupBy clause
