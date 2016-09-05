@@ -27,10 +27,45 @@ BoolExpr
 AndExpr      ComparisonExpr
 |     |
 |     |==================================|
+|                                        |  
 |                                        |
 Left(BoolExpr(ComparisonExpr))       Right(BoolExpr(ComparisonExpr))
 ```
-So what we need to do is just to recursively travese the AST tree, and generated the Elasticsearch bool query.
+What we need to do is just to recursively travese the AST tree, and generated the Elasticsearch bool query like this:
+```
+{
+    "query": {
+        "bool": {
+            "must": [
+                {
+                    "match": {
+                        "a": {
+                            "query": "1",
+                            "type": "phrase"
+                        }
+                    }
+                },
+                {
+                    "match": {
+                        "b": {
+                            "query": "2",
+                            "type": "phrase"
+                        }
+                    }
+                },
+                {
+                    "match": {
+                        "c": {
+                            "query": "3",
+                            "type": "phrase"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}
+```
 ##OrderBy clause
 ##Limit clause
 ##GroupBy clause
