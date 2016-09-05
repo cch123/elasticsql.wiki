@@ -133,3 +133,5 @@ If the query contains Group By clause, then the query will be treated as an aggr
 First we get the aggregation fields from the fields after group by, and build the outer bucket terms. The aggregation queries will be nested in the same order as the appearance order of these fields.
 
 Second we will extract the aggregation functions from the select clause to build the inner aggregation result set.
+
+Please notice that, we will only extract the aggregations functions from your select statement. If \* or field name appear in the sql select statement, we will ignore that.
