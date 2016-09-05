@@ -38,6 +38,47 @@ What we need to do is just to recursively travese the AST tree, and generated th
         "bool": {
             "must": [
                 {
+                    "bool": {
+                        "must": [
+                            {
+                                "match": {
+                                    "a": {
+                                        "query": "1",
+                                        "type": "phrase"
+                                    }
+                                }
+                            },
+                            {
+                                "match": {
+                                    "b": {
+                                        "query": "2",
+                                        "type": "phrase"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "match": {
+                        "c": {
+                            "query": "3",
+                            "type": "phrase"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}
+```
+But the DSL is nested too deep. We could say that if the parent and the child are both **and expression**, we can just merge this two together to make the DSL more flat, like this:
+```
+{
+    "query": {
+        "bool": {
+            "must": [
+                {
                     "match": {
                         "a": {
                             "query": "1",
