@@ -34,7 +34,7 @@ AndExpr      ComparisonExpr
 Left(BoolExpr(ComparisonExpr))       Right(BoolExpr(ComparisonExpr))
 ```
 What we need to do is just to recursively travese the AST tree, and generated the Elasticsearch bool query like this:
-```
+```json
 {
     "query": {
         "bool": {
@@ -77,7 +77,7 @@ What we need to do is just to recursively travese the AST tree, and generated th
 We treat the **ComparisonExpr** as the leaf node, the recursion end and return.
 
 But the DSL is nested too deep. We could say that if the parent and the child are both **and expression**, we can just merge this two together to make the DSL more flat, like this:
-```
+```json
 {
     "query": {
         "bool": {
@@ -115,7 +115,7 @@ But the DSL is nested too deep. We could say that if the parent and the child ar
 
 ##OrderBy clause
 Order By clause is simply translated to a sort array, such as:
-```
+```json
 "sort": [
     {
         "id": "asc"
