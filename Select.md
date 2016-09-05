@@ -112,7 +112,7 @@ But the DSL is nested too deep. We could say that if the parent and the child ar
 }
 ```
 ###Leaf Nodes translations
-Comparison expressions are the most common leaf node. Here are the translation table:
+Comparison expressions and Range expressions(between/and in sql) are the most common leaf node. Here are the translation table:
 
 |expression| translation                                           |
 |----------|:------------------------------------------------------|
@@ -123,6 +123,12 @@ Comparison expressions are the most common leaf node. Here are the translation t
 |a < 1|{"range" : {"a" : {"lt" : "1"}}}|
 |a != 1|{"bool" : {"must_not" : [{"match" : {"a" : {"query" : "1", "type" : "phrase"}}}]}}|
 |a in (1,2,3)|{"terms" : {"a" : [1,2,3]}} // strings will be quoted in quotes|
+|a like '%a%'|like expression currently handled the same with equal, maybe will change in the future|
+|a between 1 and 10|{"range" : {"a" : {"from" : "1", "to" : "10"}}}|
+|not like| currently not handled|
+|null check| currently not handled|
+
+Carefully here, because of the limit of terms(the count of terms query cannot be bigger than 1024) query in Elasticsearch, you can only have less than 1024 in items here.
 
 ##OrderBy clause
 Order By clause is simply translated to a sort array, such as:
