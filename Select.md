@@ -1,5 +1,5 @@
 # Select
-**Elasticsql** use a [sqlparser](https://github.com/xwb1989/sqlparser) to parse raw sql input by user. After the parse procedure, sql statement will be converted to an golang struct, and the where clauses will become AST tree.
+**Elasticsql** uses a [sqlparser](https://github.com/xwb1989/sqlparser) to parse raw sql input by user. After the parse procedure, sql statement will be converted to an golang struct, and the where clauses will become AST tree.
 ```go
 type Select struct {
 	Comments    Comments
@@ -112,6 +112,10 @@ But the DSL is nested too deep. We could say that if the parent and the child ar
 }
 ```
 ###Leaf Nodes translations
+Comparison expressions are the most common leaf node. Here are the translation table:
+|expression| translation                                           |
+|----------|:-----------------------------------------------------:|
+|a = 1     |{"match" : {"c" : {"query" : "3", "type" : "phrase"}}} |
 
 ##OrderBy clause
 Order By clause is simply translated to a sort array, such as:
@@ -126,7 +130,7 @@ Order By clause is simply translated to a sort array, such as:
 ]
 ```
 ##Limit clause
-Limit is convert to the from and size.
+Limit is converted to the from and size.
 ##GroupBy clause
 If the query contains Group By clause, then the query will be treated as an aggregation query.
 
