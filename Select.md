@@ -14,5 +14,6 @@ type Select struct {
 	Lock        string
 }
 ```
+What we need to take into care are SelectExprs, From, Where, GroupBy, OrderBy, Limit. The select clause will include the aggregation functions which will be used to build our aggregation DSL. The **From** will tell us which type user wants to query. The **Where** will help us build the query DSL. The **OrderBy** will be the sort DSL, and **Limit** will be the From and Size DSL.
 
 ##Where clause
