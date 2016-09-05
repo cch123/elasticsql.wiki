@@ -7,4 +7,4 @@ If users are familiar with Elasticsearch DSL, they can also use orm-like library
 
 to build query. But whatever you use to build DSL, there will always be a big learning cost.
 
-So some other libraries are built to provide ways to convert sql to Elasticsearch dsl. **Elasticsql** is one of them, impletemented by golang.
+So some other libraries are built to provide ways to convert sql to Elasticsearch dsl. **Elasticsql** is one of them, implemented by golang.
