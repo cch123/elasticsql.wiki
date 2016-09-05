@@ -144,6 +144,8 @@ Order By clause is simply translated to a sort array, such as:
 ```
 ##Limit clause
 Limit is converted to the from and size.
+
+When the query is an aggregation query, from and size will both be set to 0.
 ##GroupBy clause
 If the query contains Group By clause, then the query will be treated as an aggregation query.
 
