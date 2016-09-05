@@ -19,6 +19,18 @@ What we need to take into care are SelectExprs, From, Where, GroupBy, OrderBy, L
 ##Select clause
 ##From clause
 ##Where clause
+Where clause will be parsed to an AST tree. For example, where a = 1 and b = 2 and c = 3 will be parsed to the tree as below :
+```
+BoolExpr 
+|    |=======|
+|            |
+AndExpr      ComparisonExpr
+|     |
+|     |==================================|
+|                                        |
+Left(BoolExpr(ComparisonExpr))       Right(BoolExpr(ComparisonExpr))
+```
+So what we need to do is just to recursively travese the AST tree, and generated the Elasticsearch bool query.
 ##OrderBy clause
 ##Limit clause
 ##GroupBy clause
