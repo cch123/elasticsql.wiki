@@ -118,6 +118,11 @@ Comparison expressions are the most common leaf node. Here are the translation t
 |----------|:------------------------------------------------------|
 |a = 1     |{"match" : {"a" : {"query" : "1", "type" : "phrase"}}} |
 |a >= 1    |{"range" : {"a" : {"from" : "1"}}}                     |
+|a <= 1    |{"range" : {"a" : {"to" : "1"}}}                         |
+|a > 1  |{"range" : {"a" : {"gt" : "1"}}}|
+|a < 1|{"range" : {"a" : {"lt" : "1"}}}|
+|a != 1|{"bool" : {"must_not" : [{"match" : {"a" : {"query" : "1", "type" : "phrase"}}}]}}|
+|a in (1,2,3)|{"terms" : {"a" : [1,2,3]}} // strings will be quoted in quotes|
 
 ##OrderBy clause
 Order By clause is simply translated to a sort array, such as:
