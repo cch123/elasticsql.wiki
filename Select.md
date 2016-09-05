@@ -113,9 +113,11 @@ But the DSL is nested too deep. We could say that if the parent and the child ar
 ```
 ###Leaf Nodes translations
 Comparison expressions are the most common leaf node. Here are the translation table:
+
 |expression| translation                                           |
 |----------|:-----------------------------------------------------:|
-|a = 1     |{"match" : {"c" : {"query" : "3", "type" : "phrase"}}} |
+|a = 1     |{"match" : {"a" : {"query" : "1", "type" : "phrase"}}} |
+|a >= 1    |{"range" : {"a" : {"from" : "1"}}}                     |
 
 ##OrderBy clause
 Order By clause is simply translated to a sort array, such as:
