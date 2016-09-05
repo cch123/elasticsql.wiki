@@ -1,4 +1,4 @@
-# Select
+# SQL Parse
 **Elasticsql** uses a [sqlparser](https://github.com/xwb1989/sqlparser) to parse raw sql input by user. After the parse procedure, sql statement will be converted to an golang struct, and the where clauses will become AST tree.
 ```go
 type Select struct {
