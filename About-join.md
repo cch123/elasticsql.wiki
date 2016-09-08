@@ -1,0 +1,1 @@
+Using nested doc to implement join is recommend.
