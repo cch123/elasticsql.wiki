@@ -1,4 +1,5 @@
-# SQL Parse
+SQL Parse
+-----------
 **Elasticsql** uses a [sqlparser](https://github.com/xwb1989/sqlparser) to parse raw sql input by user. After the parse procedure, sql statement will be converted to an golang struct, and the where clauses will become AST tree.
 ```go
 type Select struct {
@@ -16,11 +17,14 @@ type Select struct {
 ```
 What we need to take into care are SelectExprs, From, Where, GroupBy, OrderBy, Limit. The **Select** clause will include the aggregation functions which will be used to build our aggregation DSL. The **From** will tell us which type user wants to query. The **Where** will help us build the query DSL. The **OrderBy** will be the sort DSL, and **Limit** will be the From and Size DSL. Finally, **GroupBy** clause will be used to form the terms when building aggregations.
 
-##Select clause
+Select clause
+-------------
 Select will not be handled unless group by expression appeared in your sql. Refer to group by clause for details.
-##From clause
+From clause
+--------------
 We extract table name(elasticsearch type name) from the from clause.
-##Where clause
+Where clause
+--------------
 Where clause will be parsed to an AST tree. For example, where a = 1 and b = 2 and c = 3 will be parsed to the tree as below :
 ```
 BoolExpr 
@@ -111,7 +115,8 @@ But the DSL is nested too deep. We could say that if the parent and the child ar
     }
 }
 ```
-###Leaf Nodes translations
+Leaf Nodes translations
+--------------
 Comparison expressions and Range expressions(between/and in sql) are the most common leaf node. Here are the translation table:
 
 |expression| translation                                           |
@@ -130,7 +135,8 @@ Comparison expressions and Range expressions(between/and in sql) are the most co
 
 Carefully here, because of the limit of terms(the count of terms query cannot be bigger than 1024) query in Elasticsearch, you can only have less than 1024 in items here.
 
-##OrderBy clause
+OrderBy clause
+------------
 Order By clause is simply translated to a sort array, such as:
 ```json
 "sort": [
@@ -142,11 +148,13 @@ Order By clause is simply translated to a sort array, such as:
     }
 ]
 ```
-##Limit clause
+Limit clause
+-----------
 Limit is converted to the from and size.
 
 When the query is an aggregation query, from and size will both be set to 0.
-##GroupBy clause
+GroupBy clause
+--------------
 If the query contains Group By clause, then the query will be treated as an aggregation query.
 
 First we get the aggregation fields from the fields after group by, and build the outer bucket terms. The aggregation queries will be nested in the same order as the appearance order of these fields.
