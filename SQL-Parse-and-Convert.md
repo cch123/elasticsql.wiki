@@ -20,9 +20,11 @@ What we need to take into care are SelectExprs, From, Where, GroupBy, OrderBy, L
 Select clause
 -------------
 Select will not be handled unless group by expression appeared in your sql. Refer to group by clause for details.
+
 From clause
 --------------
 We extract table name(elasticsearch type name) from the from clause.
+
 Where clause
 --------------
 Where clause will be parsed to an AST tree. For example, where a = 1 and b = 2 and c = 3 will be parsed to the tree as below :
@@ -153,6 +155,7 @@ Limit clause
 Limit is converted to the from and size.
 
 When the query is an aggregation query, from and size will both be set to 0.
+
 GroupBy clause
 --------------
 If the query contains Group By clause, then the query will be treated as an aggregation query.
